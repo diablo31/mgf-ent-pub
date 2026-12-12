@@ -2,7 +2,12 @@ queue_rules:
   - name: default
     conditions:
       - base=main
-    commit_message_template: "{{ title }} (#{{ number }})"
+    merge_method: squash
+    commit_message_format:
+      title: pr-title
+      body: pr-body
+      trailers:
+        - approved-by
 
 pull_request_rules:
   - name: queue when labeled

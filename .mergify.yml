@@ -1,0 +1,19 @@
+queue_rules:
+  - name: default
+    conditions:
+      - base=main
+    commit_message_template: "{{ title }} (#{{ number }})"
+
+pull_request_rules:
+  - name: queue when labeled
+    conditions:
+      - base=main
+      - label=merge-now
+    actions:
+      queue: {}
+  - name: greeting comment
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "Thanks {{ author }} for this pull request"
